@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Property - Homes by Homies</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+        /* Add Property specific styles */
+        .add-property-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .property-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .form-section h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        /* Price range slider styles */
+        .price-range-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .price-slider-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .price-slider {
+            position: relative;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .range-slider {
+            position: absolute;
+            width: 100%;
+            height: 6px;
+            background: #e1e5e9;
+            border-radius: 3px;
+            outline: none;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: auto;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .range-slider:focus {
+            outline: none;
+        }
+        
+        #minPriceSlider {
+            z-index: 2;
+        }
+        
+        #maxPriceSlider {
+            z-index: 1;
+        }
+        
+        .price-inputs {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .price-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+        
+        .price-input-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .currency-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .currency-selector label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .currency-selector select {
+            padding: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .add-property-container {
+                padding: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-inputs {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Homes by Homies</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="listings.html" class="nav-link">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="roommates.html" class="nav-link">Find Roommate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-auth" id="navAuth">
+                    <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                    <button onclick="logout()" class="btn btn-primary">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="add-property-container">
+            <div class="form-header">
+                <h1>Add New Property</h1>
+                <p>List your property and reach thousands of potential buyers and renters</p>
+            </div>
+
+            <form class="property-form" id="propertyForm">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Property Title <span class="required">*</span></label>
+                            <input type="text" id="title" name="title" required 
+                                   placeholder="e.g., Beautiful 3-bedroom apartment in downtown">
+                        </div>
+                        <div class="form-group">
+                            <label for="propertyType">Property Type <span class="required">*</span></label>
+                            <select id="propertyType" name="propertyType" required>
+                                <option value="">Select Property Type</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="house">House</option>
+                                <option value="condo">Condo</option>
+                                <option value="villa">Villa</option>
+                                <option value="studio">Studio</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="listingType">Listing Type <span class="required">*</span></label>
+                            <select id="listingType" name="listingType" required>
+                                <option value="">Select Listing Type</option>
+                                <option value="rent">For Rent</option>
+                                <option value="sale">For Sale</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location <span class="required">*</span></label>
+                            <input type="text" id="location" name="location" required 
+                                   placeholder="City, State, Zip Code">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Information -->
+                <div class="form-section">
+                    <h3>Price Information</h3>
+                    <div class="form-group">
+                        <label for="price">Price <span class="required">*</span></label>
+                        <div class="price-range-container">
+                            <div class="price-slider-container">
+                                <div class="price-slider">
+                                    <input type="range" id="priceSlider" min="0" max="1000000" value="100000" class="range-slider">
+                                </div>
+                                <div class="price-inputs">
+                                    <div class="price-input-group">
+                                        <label>Price</label>
+                                        <input type="number" id="price" name="price" required 
+                                               placeholder="Enter price" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="currency-selector">
+                                <label>Currency</label>
+                                <select id="currency" name="currency">
+                                    <option value="INR" selected>INR (₹)</option>
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="CAD">CAD (C$)</option>
+                                    <option value="AUD">AUD (A$)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Details -->
+                <div class="form-section">
+                    <h3>Property Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bedrooms">Bedrooms <span class="required">*</span></label>
+                            <select id="bedrooms" name="bedrooms" required>
+                                <option value="">Select Bedrooms</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5+">5+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bathrooms">Bathrooms <span class="required">*</span></label>
+                            <select id="bathrooms" name="bathrooms" required>
+                                <option value="">Select Bathrooms</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4+">4+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="size">Size (sq ft) <span class="required">*</span></label>
+                            <input type="number" id="size" name="size" required 
+                                   placeholder="e.g., 1500" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="yearBuilt">Year Built</label>
+                            <input type="number" id="yearBuilt" name="yearBuilt" 
+                                   placeholder="e.g., 2020" min="1900" max="2025">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-section">
+                    <h3>Description</h3>
+                    <div class="form-group">
+                        <label for="description">Property Description <span class="required">*</span></label>
+                        <textarea id="description" name="description" required 
+                                  placeholder="Describe your property, its features, amenities, and what makes it special..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Enhanced Amenities -->
+                <div class="form-section">
+                    <h3>Amenities</h3>
+                    <div class="form-group">
+                        <div class="amenities-grid">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="parking">
+                                <span>Parking</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="gym">
+                                <span>Gym</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="pool">
+                                <span>Pool</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="balcony">
+                                <span>Balcony</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="furnished">
+                                <span>Furnished</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="pet-friendly">
+                                <span>Pet Friendly</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="air-conditioning">
+                                <span>Air Conditioning</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="wifi">
+                                <span>WiFi</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="elevator">
+                                <span>Elevator</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="security">
+                                <span>Security</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="garden">
+                                <span>Garden</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="terrace">
+                                <span>Terrace</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="storage">
+                                <span>Storage</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="playground">
+                                <span>Playground</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="clubhouse">
+                                <span>Clubhouse</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="tennis-court">
+                                <span>Tennis Court</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="basketball-court">
+                                <span>Basketball Court</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="spa">
+                                <span>Spa</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="sauna">
+                                <span>Sauna</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="concierge">
+                                <span>Concierge</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="amenities" value="doorman">
+                                <span>Doorman</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3>Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName">Contact Name <span class="required">*</span></label>
+                            <input type="text" id="contactName" name="contactName" required 
+                                   placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Contact Phone <span class="required">*</span></label>
+                            <input type="tel" id="contactPhone" name="contactPhone" required 
+                                   placeholder="Your phone number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactEmail">Contact Email <span class="required">*</span></label>
+                        <input type="email" id="contactEmail" name="contactEmail" required 
+                               placeholder="Your email address">
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="goBack()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Property</button>
+                </div>
+            </form>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Adding your property...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Homes by Homies</h3>
+                <p>Your trusted partner in finding the perfect home.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Properties</a></li>
+                    <li><a href="roommates.html">Find Roommate</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Homes by Homies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation();
+            checkAuth();
+            setupPriceSlider();
+            setupFormSubmission();
+        });
+
+        // Check authentication status
+        function checkAuth() {
+            if (!AuthManager.isAuthenticated()) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = AuthManager.getUser();
+            const navAuth = document.getElementById('navAuth');
+            navAuth.innerHTML = `
+                <span class="user-greeting">Hello, ${user.firstName}</span>
+                <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                <button onclick="logout()" class="btn btn-primary">Logout</button>
+            `;
+        }
+
+        // Setup price slider functionality
+        function setupPriceSlider() {
+            const priceSlider = document.getElementById('priceSlider');
+            const priceInput = document.getElementById('price');
+            
+            if (priceSlider && priceInput) {
+                priceSlider.addEventListener('input', function() {
+                    priceInput.value = this.value;
+                });
+                
+                priceInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    priceSlider.value = value;
+                });
+            }
+        }
+
+        // Setup form submission
+        function setupFormSubmission() {
+            const form = document.getElementById('propertyForm');
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const loadingSpinner = document.getElementById('loadingSpinner');
+                loadingSpinner.style.display = 'block';
+                
+                try {
+                    const formData = new FormData(this);
+                    const data = Object.fromEntries(formData);
+                    
+                    // Get selected amenities
+                    const amenities = Array.from(document.querySelectorAll('input[name="amenities"]:checked'))
+                        .map(cb => cb.value);
+                    
+                    const propertyData = {
+                        ...data,
+                        amenities: amenities,
+                        userId: AuthManager.getUser().id
+                    };
+                    
+                    const response = await Property.createProperty(propertyData);
+                    
+                    if (response.success) {
+                        showNotification('Property added successfully!', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 2000);
+                    } else {
+                        showNotification(response.message || 'Failed to add property', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error adding property:', error);
+                    showNotification('An error occurred while adding property', 'error');
+                } finally {
+                    loadingSpinner.style.display = 'none';
+                }
+            });
+        }
+
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+
+        // Logout function
+        function logout() {
+            AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        // Additional styles for amenities grid
+        const style = document.createElement('style');
+        style.textContent = `
+            .amenities-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+            
+            .checkbox-option {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+                padding: 0.5rem;
+                border-radius: 6px;
+                transition: background-color 0.3s;
+            }
+            
+            .checkbox-option:hover {
+                background-color: #f8f9fa;
+            }
+            
+            .checkbox-option input[type="checkbox"] {
+                margin: 0;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

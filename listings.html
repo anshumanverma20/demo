@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Listings - Homes by Homies</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    <link rel="stylesheet" href="/frontend/css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Homes by Homies</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="listings.html" class="nav-link active">Properties</a>
+                    <a href="roommates.html" class="nav-link">Find Roommate</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="nav-auth">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" style="padding-top: 80px;">
+        <!-- Hero Section -->
+        <section class="hero-section listings-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Your Perfect Home</h1>
+                    <p>Discover thousands of properties for rent and sale across the country</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Filters Section -->
+        <section class="search-filters-section">
+            <div class="container">
+                <div class="search-filters-wrapper">
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <div class="search-input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search by location, property type, or keywords...">
+                            <button class="btn btn-primary search-btn">
+                                <i class="fas fa-search"></i>
+                                Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters Drawer -->
+                    <div class="filters-drawer" id="filtersDrawer" aria-hidden="true" role="dialog" aria-modal="true">
+                        <div class="filters-drawer-header">
+                            <h3>Filters</h3>
+                            <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Filters"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="filters-section">
+                        <div class="filters-header">
+                            <h3>Filters</h3>
+                            <button class="btn btn-outline clear-filters-btn">Clear All</button>
+                        </div>
+                        
+                        <div class="filters-grid">
+                            <!-- Property Type -->
+                            <div class="filter-group">
+                                <label>Property Type</label>
+                                <div class="filter-options">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="apartment">
+                                        <span>Apartment</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="house">
+                                        <span>House</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="condo">
+                                        <span>Condo</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="villa">
+                                        <span>Villa</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="studio">
+                                        <span>Studio</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="penthouse">
+                                        <span>Penthouse</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="propertyType" value="townhouse">
+                                        <span>Townhouse</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Listing Type -->
+                            <div class="filter-group">
+                                <label>Listing Type</label>
+                                <div class="filter-options">
+                                    <label class="radio-option">
+                                        <input type="radio" name="listingType" value="rent">
+                                        <span>For Rent</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="listingType" value="sale">
+                                        <span>For Sale</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Price Range -->
+                            <div class="filter-group">
+                                <label>Price Range</label>
+                                <div class="price-range">
+                                    <div class="price-slider-container">
+                                        <div class="price-slider">
+                                            <div class="slider-track"></div>
+                                            <div class="slider-fill" id="sliderFill"></div>
+                                            <input type="range" id="minPriceSlider" min="0" max="100000" value="0" class="range-slider">
+                                            <input type="range" id="maxPriceSlider" min="0" max="100000" value="100000" class="range-slider">
+                                        </div>
+                                        <div class="price-display">
+                                            <span>Min: ₹<span id="minPriceDisplay">0</span></span>
+                                            <span>Max: ₹<span id="maxPriceDisplay">100,000</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="price-inputs">
+                                        <div class="price-input-group">
+                                            <label>Min</label>
+                                            <input type="number" id="minPrice" placeholder="Min Price" min="0">
+                                        </div>
+                                        <div class="price-input-group">
+                                            <label>Max</label>
+                                            <input type="number" id="maxPrice" placeholder="Max Price" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="currency-selector">
+                                        <label>Currency</label>
+                                        <select id="currency">
+                                            <option value="INR" selected>INR (₹)</option>
+                                            <option value="USD">USD ($)</option>
+                                            <option value="EUR">EUR (€)</option>
+                                            <option value="GBP">GBP (£)</option>
+                                            <option value="CAD">CAD (C$)</option>
+                                            <option value="AUD">AUD (A$)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bedrooms -->
+                            <div class="filter-group">
+                                <label>Bedrooms</label>
+                                <div class="filter-options">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bedrooms" value="1">
+                                        <span>1</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bedrooms" value="2">
+                                        <span>2</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bedrooms" value="3">
+                                        <span>3</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bedrooms" value="4+">
+                                        <span>4+</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Bathrooms -->
+                            <div class="filter-group">
+                                <label>Bathrooms</label>
+                                <div class="filter-options">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bathrooms" value="1">
+                                        <span>1</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bathrooms" value="2">
+                                        <span>2</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="bathrooms" value="3+">
+                                        <span>3+</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Enhanced Amenities -->
+                            <div class="filter-group">
+                                <label>Amenities</label>
+                                <div class="filter-options amenities-grid">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="parking">
+                                        <span>Parking</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="gym">
+                                        <span>Gym</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="pool">
+                                        <span>Pool</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="balcony">
+                                        <span>Balcony</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="furnished">
+                                        <span>Furnished</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="pet-friendly">
+                                        <span>Pet Friendly</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="air-conditioning">
+                                        <span>Air Conditioning</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="wifi">
+                                        <span>WiFi</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="elevator">
+                                        <span>Elevator</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="security">
+                                        <span>Security</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="garden">
+                                        <span>Garden</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="terrace">
+                                        <span>Terrace</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="storage">
+                                        <span>Storage</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="playground">
+                                        <span>Playground</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="clubhouse">
+                                        <span>Clubhouse</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="tennis-court">
+                                        <span>Tennis Court</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="basketball-court">
+                                        <span>Basketball Court</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="spa">
+                                        <span>Spa</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="sauna">
+                                        <span>Sauna</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="concierge">
+                                        <span>Concierge</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="amenities" value="doorman">
+                                        <span>Doorman</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="filters-overlay" id="filtersOverlay"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div class="container">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-info">
+                        <h2>Properties Found</h2>
+                        <p id="resultsCount">Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> properties</p>
+                    </div>
+                    
+                    <div class="results-controls">
+                        <div class="sort-controls">
+                            <label for="sortSelect">Sort by:</label>
+                            <select id="sortSelect">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="popular">Most Popular</option>
+                            </select>
+                        </div>
+                        
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+
+                        <button class="btn btn-outline filters-toggle-btn" id="filtersToggleBtn">
+                            <i class="fas fa-sliders-h"></i>
+                            Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Amenities chip slider (multi-select quick filter) -->
+                <div class="amenities-chip-strip" id="amenitiesChipStrip" aria-label="Quick amenities filter">
+                    <button class="chip-scroll chip-scroll-left" id="chipScrollLeft" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+                    <div class="chip-track" id="chipTrack"></div>
+                    <button class="chip-scroll chip-scroll-right" id="chipScrollRight" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <!-- Properties Grid -->
+                <div class="properties-container">
+                    <div id="propertiesGrid" class="properties-grid">
+                        <!-- Properties will be loaded here -->
+                    </div>
+                    
+                    <!-- Loading Spinner -->
+                    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading properties...</p>
+                    </div>
+                    
+                    <!-- No Results -->
+                    <div id="noResults" class="no-results" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>No properties found</h3>
+                        <p>Try adjusting your search criteria or filters</p>
+                        <button class="btn btn-primary clear-filters-btn">Clear All Filters</button>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-wrapper">
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <span>Homes by Homies</span>
+                    </div>
+                    <p>Your trusted partner in finding the perfect home. We connect people with their dream properties.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Properties</a></li>
+                        <li><a href="roommates.html">Roommates</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Homes by Homies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Current filters state
+        let currentFilters = {
+            search: '',
+            propertyType: [],
+            listingType: '',
+            minPrice: '',
+            maxPrice: '',
+            currency: 'INR',
+            bedrooms: [],
+            bathrooms: [],
+            amenities: [],
+            sort: 'newest',
+            page: 1,
+            limit: 12
+        };
+
+        // Properties data
+        let properties = [];
+        let totalProperties = 0;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeListings();
+            setupEventListeners();
+            loadFiltersFromURL();
+            loadProperties();
+        });
+
+        function initializeListings() {
+            // Check authentication (guarded; header uses .nav-auth like index)
+            try {
+                const isAuthFn = window.API && API.Auth && typeof API.Auth.isAuthenticated === 'function' ? API.Auth.isAuthenticated : null;
+                const isLoggedIn = isAuthFn ? isAuthFn() : false;
+                if (isLoggedIn) {
+                    const navAuth = document.querySelector('.nav-auth');
+                    if (navAuth) {
+                        navAuth.innerHTML = `
+                            <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                            <button class="btn btn-primary logout-btn">Logout</button>
+                        `;
+                    }
+                }
+            } catch (e) {
+                // Non-blocking if auth API not available
+            }
+        }
+
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            searchBtn.addEventListener('click', performSearch);
+
+            // Filter event listeners
+            document.querySelectorAll('input[name="propertyType"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateFilters);
+            });
+
+            document.querySelectorAll('input[name="listingType"]').forEach(radio => {
+                radio.addEventListener('change', updateFilters);
+            });
+
+            document.querySelectorAll('input[name="bedrooms"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateFilters);
+            });
+
+            document.querySelectorAll('input[name="bathrooms"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateFilters);
+            });
+
+            document.querySelectorAll('input[name="amenities"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateFilters);
+            });
+
+            // Enhanced Price range sliders and inputs
+            const minPriceSlider = document.getElementById('minPriceSlider');
+            const maxPriceSlider = document.getElementById('maxPriceSlider');
+            const minPriceInput = document.getElementById('minPrice');
+            const maxPriceInput = document.getElementById('maxPrice');
+            const minPriceDisplay = document.getElementById('minPriceDisplay');
+            const maxPriceDisplay = document.getElementById('maxPriceDisplay');
+            const sliderFill = document.getElementById('sliderFill');
+            
+            function updateSliderFill() {
+                const minVal = parseInt(minPriceSlider.value);
+                const maxVal = parseInt(maxPriceSlider.value);
+                const minPercent = (minVal / 100000) * 100;
+                const maxPercent = (maxVal / 100000) * 100;
+                
+                sliderFill.style.left = minPercent + '%';
+                sliderFill.style.width = (maxPercent - minPercent) + '%';
+            }
+            
+            function updatePriceDisplays() {
+                const minVal = parseInt(minPriceSlider.value);
+                const maxVal = parseInt(maxPriceSlider.value);
+                
+                minPriceDisplay.textContent = minVal.toLocaleString();
+                maxPriceDisplay.textContent = maxVal.toLocaleString();
+                
+                minPriceInput.value = minVal;
+                maxPriceInput.value = maxVal;
+            }
+            
+            minPriceSlider.addEventListener('input', function() {
+                let value = parseInt(this.value);
+                const maxValue = parseInt(maxPriceSlider.value);
+                
+                if (value > maxValue) {
+                    this.value = maxValue;
+                    value = maxValue;
+                }
+                
+                updateSliderFill();
+                updatePriceDisplays();
+                updateFilters();
+            });
+            
+            maxPriceSlider.addEventListener('input', function() {
+                let value = parseInt(this.value);
+                const minValue = parseInt(minPriceSlider.value);
+                
+                if (value < minValue) {
+                    this.value = minValue;
+                    value = minValue;
+                }
+                
+                updateSliderFill();
+                updatePriceDisplays();
+                updateFilters();
+            });
+            
+            minPriceInput.addEventListener('input', function() {
+                let value = parseInt(this.value) || 0;
+                const maxValue = parseInt(maxPriceSlider.value);
+                
+                if (value > maxValue) {
+                    this.value = maxValue;
+                    value = maxValue;
+                }
+                
+                minPriceSlider.value = value;
+                updateSliderFill();
+                updatePriceDisplays();
+                updateFilters();
+            });
+            
+            maxPriceInput.addEventListener('input', function() {
+                let value = parseInt(this.value) || 100000;
+                const minValue = parseInt(minPriceSlider.value);
+                
+                if (value < minValue) {
+                    this.value = minValue;
+                    value = minValue;
+                }
+                
+                maxPriceSlider.value = value;
+                updateSliderFill();
+                updatePriceDisplays();
+                updateFilters();
+            });
+            
+            // Initialize slider fill
+            updateSliderFill();
+            updatePriceDisplays();
+            
+            document.getElementById('currency').addEventListener('change', updateFilters);
+
+            // Filters drawer toggle
+            const filtersToggleBtn = document.getElementById('filtersToggleBtn');
+            const filtersDrawer = document.getElementById('filtersDrawer');
+            const filtersOverlay = document.getElementById('filtersOverlay');
+            const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+            let lastFocusedElement = null;
+            let keydownHandler = null;
+
+            function getFocusableElements(container) {
+                return Array.from(container.querySelectorAll(
+                    'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+                )).filter(el => !el.hasAttribute('disabled') && !el.getAttribute('aria-hidden'));
+            }
+
+            function trapFocus(e) {
+                if (e.key !== 'Tab') return;
+                const focusables = getFocusableElements(filtersDrawer);
+                if (focusables.length === 0) return;
+                const firstEl = focusables[0];
+                const lastEl = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === firstEl) {
+                    e.preventDefault();
+                    lastEl.focus();
+                } else if (!e.shiftKey && document.activeElement === lastEl) {
+                    e.preventDefault();
+                    firstEl.focus();
+                }
+            }
+
+            function openFilters() {
+                lastFocusedElement = document.activeElement;
+                filtersDrawer.classList.add('show');
+                filtersOverlay.classList.add('show');
+                filtersDrawer.removeAttribute('aria-hidden');
+                document.body.classList.add('no-scroll');
+                const focusables = getFocusableElements(filtersDrawer);
+                (focusables[0] || filtersDrawer).focus();
+
+                keydownHandler = (e) => {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeFilters();
+                    } else if (e.key === 'Tab') {
+                        trapFocus(e);
+                    }
+                };
+                document.addEventListener('keydown', keydownHandler);
+            }
+            function closeFilters() {
+                filtersDrawer.classList.remove('show');
+                filtersOverlay.classList.remove('show');
+                filtersDrawer.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('no-scroll');
+                if (keydownHandler) {
+                    document.removeEventListener('keydown', keydownHandler);
+                    keydownHandler = null;
+                }
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                    lastFocusedElement.focus();
+                }
+            }
+            filtersDrawer.setAttribute('tabindex', '-1');
+            if (filtersToggleBtn) filtersToggleBtn.addEventListener('click', openFilters);
+            if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeFilters);
+            if (filtersOverlay) filtersOverlay.addEventListener('click', closeFilters);
+
+            // Build amenities chip strip dynamically from the checkboxes
+            const chipTrack = document.getElementById('chipTrack');
+            const chipScrollLeft = document.getElementById('chipScrollLeft');
+            const chipScrollRight = document.getElementById('chipScrollRight');
+            const amenityCheckboxes = Array.from(document.querySelectorAll('input[name="amenities"]'));
+
+            function syncChipsFromCheckboxes() {
+                if (!chipTrack) return;
+                chipTrack.innerHTML = amenityCheckboxes.map(cb => {
+                    const label = cb.parentElement.querySelector('span')?.textContent || cb.value;
+                    const active = cb.checked ? 'active' : '';
+                    return `<button class="chip ${active}" data-value="${cb.value}">${label}</button>`;
+                }).join('');
+
+                chipTrack.querySelectorAll('.chip').forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        const value = chip.getAttribute('data-value');
+                        const target = document.querySelector(`input[name="amenities"][value="${value}"]`);
+                        if (target) {
+                            target.checked = !target.checked;
+                            chip.classList.toggle('active');
+                            updateFilters();
+                        }
+                    });
+                });
+            }
+
+            amenityCheckboxes.forEach(cb => cb.addEventListener('change', () => {
+                syncChipsFromCheckboxes();
+            }));
+            syncChipsFromCheckboxes();
+
+            if (chipScrollLeft && chipTrack) chipScrollLeft.addEventListener('click', () => chipTrack.scrollBy({ left: -200, behavior: 'smooth' }));
+            if (chipScrollRight && chipTrack) chipScrollRight.addEventListener('click', () => chipTrack.scrollBy({ left: 200, behavior: 'smooth' }));
+
+            // Sort
+            document.getElementById('sortSelect').addEventListener('change', function() {
+                currentFilters.sort = this.value;
+                currentFilters.page = 1;
+                loadProperties();
+            });
+
+            // View controls
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    const grid = document.getElementById('propertiesGrid');
+                    grid.className = view === 'list' ? 'properties-list' : 'properties-grid';
+                });
+            });
+
+            // Clear filters
+            document.querySelectorAll('.clear-filters-btn').forEach(btn => {
+                btn.addEventListener('click', clearAllFilters);
+            });
+
+            // Logout
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    if (window.AuthManager && typeof AuthManager.logout === 'function') {
+                        AuthManager.logout();
+                    } else {
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        localStorage.removeItem('favorites');
+                        window.location.href = 'index.html';
+                    }
+                });
+            }
+        }
+
+        function loadFiltersFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            if (urlParams.has('search')) {
+                currentFilters.search = urlParams.get('search');
+                document.getElementById('searchInput').value = currentFilters.search;
+            }
+            
+            if (urlParams.has('type')) {
+                const types = urlParams.get('type').split(',');
+                types.forEach(type => {
+                    const checkbox = document.querySelector(`input[name="propertyType"][value="${type}"]`);
+                    if (checkbox) {
+                        checkbox.checked = true;
+                        currentFilters.propertyType.push(type);
+                    }
+                });
+            }
+            
+            if (urlParams.has('listing')) {
+                currentFilters.listingType = urlParams.get('listing');
+                const radio = document.querySelector(`input[name="listingType"][value="${currentFilters.listingType}"]`);
+                if (radio) radio.checked = true;
+            }
+            
+            if (urlParams.has('minPrice')) {
+                currentFilters.minPrice = urlParams.get('minPrice');
+                document.getElementById('minPrice').value = currentFilters.minPrice;
+            }
+            
+            if (urlParams.has('maxPrice')) {
+                currentFilters.maxPrice = urlParams.get('maxPrice');
+                document.getElementById('maxPrice').value = currentFilters.maxPrice;
+            }
+            
+            if (urlParams.has('currency')) {
+                currentFilters.currency = urlParams.get('currency');
+                document.getElementById('currency').value = currentFilters.currency;
+            }
+        }
+
+        function performSearch() {
+            currentFilters.search = document.getElementById('searchInput').value;
+            currentFilters.page = 1;
+            loadProperties();
+            updateURL();
+        }
+
+        function updateFilters() {
+            // Update current filters from form
+            currentFilters.propertyType = Array.from(document.querySelectorAll('input[name="propertyType"]:checked'))
+                .map(cb => cb.value);
+            
+            currentFilters.listingType = document.querySelector('input[name="listingType"]:checked')?.value || '';
+            
+            currentFilters.bedrooms = Array.from(document.querySelectorAll('input[name="bedrooms"]:checked'))
+                .map(cb => cb.value);
+            
+            currentFilters.bathrooms = Array.from(document.querySelectorAll('input[name="bathrooms"]:checked'))
+                .map(cb => cb.value);
+            
+            currentFilters.amenities = Array.from(document.querySelectorAll('input[name="amenities"]:checked'))
+                .map(cb => cb.value);
+            
+            currentFilters.minPrice = document.getElementById('minPrice').value;
+            currentFilters.maxPrice = document.getElementById('maxPrice').value;
+            currentFilters.currency = document.getElementById('currency').value;
+            
+            currentFilters.page = 1;
+            loadProperties();
+            updateURL();
+        }
+
+        function clearAllFilters() {
+            // Clear all checkboxes and radio buttons
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('input[type="radio"]').forEach(rb => rb.checked = false);
+            
+            // Clear price inputs and sliders
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('minPriceSlider').value = '0';
+            document.getElementById('maxPriceSlider').value = '100000';
+            document.getElementById('currency').value = 'INR';
+            updateSliderFill();
+            updatePriceDisplays();
+            
+            // Clear search
+            document.getElementById('searchInput').value = '';
+            
+            // Reset filters
+            currentFilters = {
+                search: '',
+                propertyType: [],
+                listingType: '',
+                minPrice: '',
+                maxPrice: '',
+                currency: 'INR',
+                bedrooms: [],
+                bathrooms: [],
+                amenities: [],
+                sort: 'newest',
+                page: 1,
+                limit: 12
+            };
+            
+            loadProperties();
+            updateURL();
+        }
+
+        function updateURL() {
+            const url = new URL(window.location);
+            
+            if (currentFilters.search) url.searchParams.set('search', currentFilters.search);
+            else url.searchParams.delete('search');
+            
+            if (currentFilters.propertyType.length > 0) url.searchParams.set('type', currentFilters.propertyType.join(','));
+            else url.searchParams.delete('type');
+            
+            if (currentFilters.listingType) url.searchParams.set('listing', currentFilters.listingType);
+            else url.searchParams.delete('listing');
+            
+            if (currentFilters.minPrice) url.searchParams.set('minPrice', currentFilters.minPrice);
+            else url.searchParams.delete('minPrice');
+            
+            if (currentFilters.maxPrice) url.searchParams.set('maxPrice', currentFilters.maxPrice);
+            else url.searchParams.delete('maxPrice');
+            
+            if (currentFilters.currency !== 'INR') url.searchParams.set('currency', currentFilters.currency);
+            else url.searchParams.delete('currency');
+            
+            window.history.replaceState({}, '', url);
+        }
+
+        function mapFiltersToParams(filters) {
+            const params = {
+                page: filters.page,
+                limit: filters.limit
+            };
+            if (filters.search) params.city = filters.search;
+            if (filters.propertyType && filters.propertyType.length > 0) params.propertyType = filters.propertyType[0];
+            if (filters.listingType) params.listingType = filters.listingType;
+            if (filters.minPrice) params.minPrice = filters.minPrice;
+            if (filters.maxPrice) params.maxPrice = filters.maxPrice;
+            if (filters.bedrooms && filters.bedrooms.length > 0) {
+                const nums = filters.bedrooms.map(v => parseInt(v)).filter(n => !isNaN(n));
+                if (nums.length > 0) params.bedrooms = Math.max(...nums);
+            }
+            if (filters.bathrooms && filters.bathrooms.length > 0) {
+                const nums = filters.bathrooms.map(v => parseInt(v)).filter(n => !isNaN(n));
+                if (nums.length > 0) params.bathrooms = Math.max(...nums);
+            }
+            return params;
+        }
+
+        async function loadProperties() {
+            const spinner = document.getElementById('loadingSpinner');
+            const grid = document.getElementById('propertiesGrid');
+            const noResults = document.getElementById('noResults');
+            
+            spinner.style.display = 'block';
+            grid.innerHTML = '';
+            noResults.style.display = 'none';
+            
+            try {
+                const response = await API.getProperties(mapFiltersToParams(currentFilters));
+                if (response.success) {
+                    properties = response.data.properties || [];
+                    totalProperties = response.data.pagination ? (response.data.pagination.totalItems || 0) : (response.data.total || 0);
+                    displayProperties();
+                    updateResultsCount();
+                    generatePagination();
+                } else {
+                    showNotification('Error loading properties', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading properties:', error);
+                showNotification('Error loading properties', 'error');
+            } finally {
+                spinner.style.display = 'none';
+            }
+        }
+
+        function displayProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (properties.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            grid.innerHTML = properties.map(property => createPropertyCard(property)).join('');
+            
+            // Add event listeners to property cards
+            document.querySelectorAll('.property-card').forEach(card => {
+                const propertyId = card.dataset.propertyId;
+                
+                // View property
+                card.querySelector('.view-property-btn').addEventListener('click', function() {
+                    window.location.href = `property.html?id=${propertyId}`;
+                });
+                
+                // Favorite toggle
+                const favoriteBtn = card.querySelector('.favorite-btn');
+                if (favoriteBtn) {
+                    favoriteBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        toggleFavorite(propertyId, favoriteBtn);
+                    });
+                }
+            });
+        }
+
+        function createPropertyCard(property) {
+            const isFavorite = isPropertyFavorite(property.id);
+            const statusClass = property.status === 'available' ? 'available' : 'sold';
+            const statusText = property.status === 'available' ? 'Available' : 'Sold';
+            const imageSrc = property.primary_image || (property.images && property.images[0]) || 'images/placeholder.jpg';
+            const cityState = [property.city, property.state].filter(Boolean).join(', ');
+            const area = property.area_sqft || property.size;
+            const amenities = Array.isArray(property.amenities) ? property.amenities : [];
+            const currency = property.currency || 'USD';
+            
+            return `
+                <div class="property-card" data-property-id="${property.id}">
+                    <div class="property-image">
+                        <img src="${imageSrc}" alt="${property.title}">
+                        <div class="property-overlay">
+                            <div class="property-status ${statusClass}">${statusText}</div>
+                            <button class="favorite-btn ${isFavorite ? 'active' : ''}" title="Add to favorites">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="property-content">
+                        <div class="property-header">
+                            <h3 class="property-title">${property.title}</h3>
+                            <div class="property-price">
+                                <span class="currency">${currency}</span>
+                                <span class="amount">${parseInt(property.price || 0).toLocaleString()}</span>
+                                <span class="period">/${property.listing_type === 'rent' ? 'month' : ''}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${cityState || ''}</span>
+                        </div>
+                        
+                        <div class="property-details">
+                            <div class="detail">
+                                <i class="fas fa-bed"></i>
+                                <span>${property.bedrooms || 0} Bed</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-bath"></i>
+                                <span>${property.bathrooms || 0} Bath</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>${area ? area + ' sq ft' : 'N/A'}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="property-amenities">
+                            ${amenities.slice(0, 3).map(amenity => 
+                                `<span class="amenity-tag">${amenity}</span>`
+                            ).join('')}
+                            ${amenities.length > 3 ? `<span class="amenity-tag more">+${amenities.length - 3} more</span>` : ''}
+                        </div>
+                        
+                        <div class="property-footer">
+                            <button class="btn btn-primary view-property-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateResultsCount() {
+            const showingCount = document.getElementById('showingCount');
+            const totalCount = document.getElementById('totalCount');
+            
+            showingCount.textContent = properties.length;
+            totalCount.textContent = totalProperties;
+        }
+
+        function generatePagination() {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(totalProperties / currentFilters.limit);
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            if (currentFilters.page > 1) {
+                paginationHTML += `<button class="page-btn" data-page="${currentFilters.page - 1}">Previous</button>`;
+            }
+            
+            // Page numbers
+            const startPage = Math.max(1, currentFilters.page - 2);
+            const endPage = Math.min(totalPages, currentFilters.page + 2);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `<button class="page-btn ${i === currentFilters.page ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            
+            // Next button
+            if (currentFilters.page < totalPages) {
+                paginationHTML += `<button class="page-btn" data-page="${currentFilters.page + 1}">Next</button>`;
+            }
+            
+            pagination.innerHTML = paginationHTML;
+            
+            // Add event listeners
+            pagination.querySelectorAll('.page-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentFilters.page = parseInt(this.dataset.page);
+                    loadProperties();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        function isPropertyFavorite(propertyId) {
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            return favorites.includes(propertyId);
+        }
+
+        function toggleFavorite(propertyId, button) {
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const index = favorites.indexOf(propertyId);
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+                button.classList.remove('active');
+                showNotification('Removed from favorites', 'success');
+            } else {
+                favorites.push(propertyId);
+                button.classList.add('active');
+                showNotification('Added to favorites', 'success');
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

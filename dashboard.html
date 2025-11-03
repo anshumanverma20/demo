@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Homes by Homies</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <h2>🏠 Homes by Homies</h2>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="listings.html" class="nav-link">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="roommates.html" class="nav-link">Find Roommate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-auth">
+                    <span class="user-greeting" id="userGreeting">Loading...</span>
+                    <button onclick="logout()" class="btn btn-primary">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <h1>Welcome back, <span id="userName">User</span>! 👋</h1>
+                    <p>Manage your properties and account settings</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn-primary" onclick="addNewProperty()">
+                        <span>➕</span> Add Property
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-content">
+                        <h3 id="totalProperties">0</h3>
+                        <p>Total Properties</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-content">
+                        <h3 id="totalViews">0</h3>
+                        <p>Total Views</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📞</div>
+                    <div class="stat-content">
+                        <h3 id="totalInquiries">0</h3>
+                        <p>Inquiries</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <h3 id="avgRating">-</h3>
+                        <p>Avg Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Properties Section -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>My Properties</h2>
+                        <div class="section-actions">
+                            <select id="propertyFilter" onchange="filterProperties()">
+                                <option value="all">All Properties</option>
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="sold">Sold/Rented</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="loading-spinner" id="propertiesLoading">
+                        <div class="spinner"></div>
+                        <p>Loading your properties...</p>
+                    </div>
+
+                    <div class="properties-grid" id="propertiesGrid">
+                        <!-- Properties will be loaded here -->
+                    </div>
+
+                    <div class="no-properties" id="noProperties" style="display: none;">
+                        <div class="no-properties-content">
+                            <span class="no-properties-icon">🏠</span>
+                            <h3>No properties yet</h3>
+                            <p>Start by adding your first property to the marketplace</p>
+                            <button class="btn btn-primary" onclick="addNewProperty()">Add Your First Property</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Inquiries Section -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Recent Inquiries</h2>
+                        <a href="#" class="view-all-link">View All</a>
+                    </div>
+
+                    <div class="inquiries-list" id="inquiriesList">
+                        <!-- Inquiries will be loaded here -->
+                    </div>
+
+                    <div class="no-inquiries" id="noInquiries" style="display: none;">
+                        <p>No inquiries yet. Your inquiries will appear here.</p>
+                    </div>
+                </div>
+
+                <!-- Account Settings Section -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Account Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-icon">👤</div>
+                            <div class="setting-content">
+                                <h3>Profile Information</h3>
+                                <p>Update your personal information and contact details</p>
+                                <button class="btn btn-outline" onclick="editProfile()">Edit Profile</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">🔒</div>
+                            <div class="setting-content">
+                                <h3>Security</h3>
+                                <p>Change your password and security settings</p>
+                                <button class="btn btn-outline" onclick="changePassword()">Change Password</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">🔔</div>
+                            <div class="setting-content">
+                                <h3>Notifications</h3>
+                                <p>Manage your email and notification preferences</p>
+                                <button class="btn btn-outline" onclick="manageNotifications()">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Homes by Homies</h3>
+                <p>Your trusted partner in finding the perfect home.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Properties</a></li>
+                    <li><a href="roommates.html">Find Roommate</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Homes by Homies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let user = null;
+        let userProperties = [];
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation();
+            checkAuth();
+            loadDashboardData();
+        });
+
+        // Check authentication
+        function checkAuth() {
+            if (!AuthManager.isAuthenticated()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            user = AuthManager.getUser();
+            document.getElementById('userName').textContent = user.firstName;
+            document.getElementById('userGreeting').textContent = `Hello, ${user.firstName}`;
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            await Promise.all([
+                loadUserProperties(),
+                loadDashboardStats(),
+                loadRecentInquiries()
+            ]);
+        }
+
+        // Load user properties
+        async function loadUserProperties() {
+            const loadingSpinner = document.getElementById('propertiesLoading');
+            const propertiesGrid = document.getElementById('propertiesGrid');
+            const noProperties = document.getElementById('noProperties');
+
+            loadingSpinner.style.display = 'flex';
+            propertiesGrid.innerHTML = '';
+            noProperties.style.display = 'none';
+
+            try {
+                const response = await Property.getUserProperties();
+                
+                if (response.success) {
+                    userProperties = response.data;
+                    
+                    if (userProperties.length > 0) {
+                        displayProperties(userProperties);
+                    } else {
+                        noProperties.style.display = 'flex';
+                    }
+                } else {
+                    showNotification('Failed to load properties', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading properties:', error);
+                showNotification('An error occurred while loading properties', 'error');
+            } finally {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // Display properties
+        function displayProperties(properties) {
+            const grid = document.getElementById('propertiesGrid');
+            
+            grid.innerHTML = properties.map(property => createPropertyCard(property)).join('');
+        }
+
+        // Create property card for dashboard
+        function createPropertyCard(property) {
+            const price = property.listingType === 'rent' ? 
+                `$${property.price}/month` : 
+                `$${property.price.toLocaleString()}`;
+            
+            const statusBadge = getStatusBadge(property.status);
+            
+            return `
+                <div class="dashboard-property-card">
+                    <div class="property-image">
+                        <img src="${property.images && property.images.length > 0 ? property.images[0].image_url : 'images/placeholder.jpg'}" 
+                             alt="${property.title}">
+                        ${statusBadge}
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">${property.title}</h3>
+                        <p class="property-location">📍 ${property.location}</p>
+                        <div class="property-details">
+                            <span class="detail">🛏️ ${property.bedrooms} bed</span>
+                            <span class="detail">🚿 ${property.bathrooms} bath</span>
+                            <span class="detail">📏 ${property.squareFeet} sq ft</span>
+                        </div>
+                        <div class="property-meta">
+                            <span class="price">${price}</span>
+                            <span class="listing-type">${property.listingType === 'rent' ? 'For Rent' : 'For Sale'}</span>
+                        </div>
+                        <div class="property-actions">
+                            <button class="btn btn-outline btn-sm" onclick="editProperty(${property.id})">Edit</button>
+                            <button class="btn btn-outline btn-sm" onclick="viewProperty(${property.id})">View</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteProperty(${property.id})">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get status badge
+        function getStatusBadge(status) {
+            const badges = {
+                'active': '<span class="status-badge active">Active</span>',
+                'pending': '<span class="status-badge pending">Pending</span>',
+                'sold': '<span class="status-badge sold">Sold/Rented</span>',
+                'inactive': '<span class="status-badge inactive">Inactive</span>'
+            };
+            return badges[status] || '';
+        }
+
+        // Filter properties
+        function filterProperties() {
+            const filter = document.getElementById('propertyFilter').value;
+            let filteredProperties = userProperties;
+
+            if (filter !== 'all') {
+                filteredProperties = userProperties.filter(property => property.status === filter);
+            }
+
+            displayProperties(filteredProperties);
+        }
+
+        // Load dashboard stats
+        async function loadDashboardStats() {
+            try {
+                // This would typically come from an API endpoint
+                // For now, we'll calculate from user properties
+                const totalProperties = userProperties.length;
+                const totalViews = userProperties.reduce((sum, prop) => sum + (prop.views || 0), 0);
+                const totalInquiries = userProperties.reduce((sum, prop) => sum + (prop.inquiries || 0), 0);
+                const avgRating = userProperties.length > 0 ? 
+                    (userProperties.reduce((sum, prop) => sum + (prop.rating || 0), 0) / userProperties.length).toFixed(1) : '-';
+
+                document.getElementById('totalProperties').textContent = totalProperties;
+                document.getElementById('totalViews').textContent = totalViews;
+                document.getElementById('totalInquiries').textContent = totalInquiries;
+                document.getElementById('avgRating').textContent = avgRating;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load recent inquiries
+        async function loadRecentInquiries() {
+            const inquiriesList = document.getElementById('inquiriesList');
+            const noInquiries = document.getElementById('noInquiries');
+
+            try {
+                // This would typically come from an API endpoint
+                // For now, we'll show a placeholder
+                inquiriesList.innerHTML = `
+                    <div class="inquiry-item">
+                        <div class="inquiry-info">
+                            <h4>Property Inquiry</h4>
+                            <p>John Doe is interested in your property</p>
+                            <span class="inquiry-date">2 days ago</span>
+                        </div>
+                        <button class="btn btn-outline btn-sm">View Details</button>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading inquiries:', error);
+                noInquiries.style.display = 'block';
+            }
+        }
+
+        // Add new property
+        function addNewProperty() {
+            window.location.href = 'add-property.html';
+        }
+
+        // Edit property
+        function editProperty(propertyId) {
+            window.location.href = `edit-property.html?id=${propertyId}`;
+        }
+
+        // View property
+        function viewProperty(propertyId) {
+            window.location.href = `property.html?id=${propertyId}`;
+        }
+
+        // Delete property
+        async function deleteProperty(propertyId) {
+            if (!confirm('Are you sure you want to delete this property? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await Property.deleteProperty(propertyId);
+                
+                if (response.success) {
+                    showNotification('Property deleted successfully', 'success');
+                    loadDashboardData();
+                } else {
+                    showNotification(response.message || 'Failed to delete property', 'error');
+                }
+            } catch (error) {
+                showNotification('An error occurred while deleting property', 'error');
+                console.error('Delete error:', error);
+            }
+        }
+
+        // Edit profile
+        function editProfile() {
+            window.location.href = 'edit-profile.html';
+        }
+
+        // Change password
+        function changePassword() {
+            window.location.href = 'change-password.html';
+        }
+
+        // Manage notifications
+        function manageNotifications() {
+            showNotification('Notification settings coming soon!', 'info');
+        }
+
+        // Logout function
+        function logout() {
+            AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <style>
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .welcome-section h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            opacity: 0.9;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+        }
+
+        .stat-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .dashboard-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .section-actions select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .view-all-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        .loading-spinner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dashboard-property-card {
+            border: 2px solid #e1e5e9;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .dashboard-property-card:hover {
+            border-color: #667eea;
+        }
+
+        .dashboard-property-card .property-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .dashboard-property-card .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .status-badge.active {
+            background: #28a745;
+        }
+
+        .status-badge.pending {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .status-badge.sold {
+            background: #dc3545;
+        }
+
+        .status-badge.inactive {
+            background: #6c757d;
+        }
+
+        .dashboard-property-card .property-info {
+            padding: 1.5rem;
+        }
+
+        .dashboard-property-card .property-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .dashboard-property-card .property-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-property-card .property-details {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-property-card .detail {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .dashboard-property-card .property-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-property-card .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .dashboard-property-card .listing-type {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .dashboard-property-card .property-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            border-color: #bd2130;
+        }
+
+        .no-properties {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .no-properties-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .no-properties h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .no-properties p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .inquiries-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .inquiry-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+        }
+
+        .inquiry-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+
+        .inquiry-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .inquiry-date {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .no-inquiries {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .setting-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .setting-card:hover {
+            border-color: #667eea;
+        }
+
+        .setting-icon {
+            font-size: 2rem;
+        }
+
+        .setting-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .setting-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-greeting {
+            color: white;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .inquiry-item {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

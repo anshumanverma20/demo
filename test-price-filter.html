@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Filter Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .price-filter-container {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 15px;
+        }
+        
+        .price-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .price-filter-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .price-filter-clear {
+            font-size: 14px;
+            color: #ff3f6c;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .price-range-slider {
+            position: relative;
+            height: 40px;
+            margin: 20px 0;
+        }
+        
+        .slider-track {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .slider-fill {
+            position: absolute;
+            height: 4px;
+            background: #ff3f6c;
+            border-radius: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        
+        .range-slider {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            outline: none;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border: 2px solid #ff3f6c;
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 2px 6px rgba(255, 63, 108, 0.3);
+            transition: all 0.2s ease;
+        }
+        
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(255, 63, 108, 0.4);
+        }
+        
+        .price-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .price-display span {
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .price-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .price-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .price-input-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .price-input-group input {
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+        
+        .price-input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(255, 63, 108, 0.1);
+        }
+        
+        .test-results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .test-results h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .test-button {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 10px 5px;
+        }
+        
+        .test-button:hover {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Price Filter Test</h1>
+        <p>This page tests the Myntra-style price filter functionality.</p>
+        
+        <div class="price-filter-container">
+            <div class="price-filter-header">
+                <span class="price-filter-title">Price Range</span>
+                <span class="price-filter-clear" onclick="clearPriceFilter()">Clear</span>
+            </div>
+            
+            <div class="price-range-slider">
+                <div class="slider-track"></div>
+                <div class="slider-fill" id="sliderFill"></div>
+                <input type="range" id="minPriceSlider" class="range-slider" min="0" max="100000" value="0">
+                <input type="range" id="maxPriceSlider" class="range-slider" min="0" max="100000" value="100000">
+            </div>
+            
+            <div class="price-display">
+                <span>₹<span id="minPriceDisplay">0</span></span>
+                <span>₹<span id="maxPriceDisplay">100,000</span></span>
+            </div>
+            
+            <div class="price-inputs">
+                <div class="price-input-group">
+                    <label>Min Price</label>
+                    <input type="number" id="minPrice" placeholder="Min Price" min="0">
+                </div>
+                <div class="price-input-group">
+                    <label>Max Price</label>
+                    <input type="number" id="maxPrice" placeholder="Max Price" min="0">
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-results">
+            <h3>Test Controls</h3>
+            <button class="test-button" onclick="testDynamicPricing()">Test Dynamic Pricing</button>
+            <button class="test-button" onclick="testSliderSync()">Test Slider Sync</button>
+            <button class="test-button" onclick="testInputValidation()">Test Input Validation</button>
+            <button class="test-button" onclick="clearPriceFilter()">Clear Filter</button>
+            
+            <h3>Current Values</h3>
+            <p><strong>Min Slider:</strong> <span id="currentMinSlider">0</span></p>
+            <p><strong>Max Slider:</strong> <span id="currentMaxSlider">100000</span></p>
+            <p><strong>Min Input:</strong> <span id="currentMinInput">0</span></p>
+            <p><strong>Max Input:</strong> <span id="currentMaxInput">100000</span></p>
+            <p><strong>Min Display:</strong> <span id="currentMinDisplay">0</span></p>
+            <p><strong>Max Display:</strong> <span id="currentMinDisplay">100000</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Price Filter with Myntra-style UI and dynamic pricing
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePriceFilter();
+            updateTestDisplay();
+        });
+
+        function initializePriceFilter() {
+            const minPriceSlider = document.getElementById('minPriceSlider');
+            const maxPriceSlider = document.getElementById('maxPriceSlider');
+            const minPriceInput = document.getElementById('minPrice');
+            const maxPriceInput = document.getElementById('maxPrice');
+            
+            if (!minPriceSlider || !maxPriceSlider || !minPriceInput || !maxPriceInput) return;
+            
+            const minPriceDisplay = document.getElementById('minPriceDisplay');
+            const maxPriceDisplay = document.getElementById('maxPriceDisplay');
+            const sliderFill = document.getElementById('sliderFill');
+            
+            function updateSliderFill() {
+                const minVal = parseInt(minPriceSlider.value);
+                const maxVal = parseInt(maxPriceSlider.value);
+                const maxSlider = parseInt(maxPriceSlider.max);
+                
+                const minPercent = (minVal / maxSlider) * 100;
+                const maxPercent = (maxVal / maxSlider) * 100;
+                
+                sliderFill.style.left = minPercent + '%';
+                sliderFill.style.width = (maxPercent - minPercent) + '%';
+            }
+            
+            function updatePriceDisplays() {
+                const minVal = parseInt(minPriceSlider.value);
+                const maxVal = parseInt(maxPriceSlider.value);
+                
+                minPriceDisplay.textContent = minVal.toLocaleString();
+                maxPriceDisplay.textContent = maxVal.toLocaleString();
+                
+                minPriceInput.value = minVal;
+                maxPriceInput.value = maxVal;
+                
+                updateTestDisplay();
+            }
+            
+            function updateSliderValues() {
+                const minInputVal = parseInt(minPriceInput.value) || 0;
+                const maxInputVal = parseInt(maxPriceInput.value) || parseInt(maxPriceSlider.max);
+                
+                if (minInputVal > maxInputVal) {
+                    minPriceInput.value = maxInputVal;
+                    minPriceSlider.value = maxInputVal;
+                } else {
+                    minPriceSlider.value = minInputVal;
+                }
+                
+                if (maxInputVal < minInputVal) {
+                    maxPriceInput.value = minInputVal;
+                    maxPriceSlider.value = minInputVal;
+                } else {
+                    maxPriceSlider.value = maxInputVal;
+                }
+                
+                updateSliderFill();
+                updatePriceDisplays();
+            }
+            
+            // Slider event listeners
+            minPriceSlider.addEventListener('input', function() {
+                const value = parseInt(this.value);
+                const maxValue = parseInt(maxPriceSlider.value);
+                
+                if (value > maxValue) {
+                    this.value = maxValue;
+                }
+                
+                updateSliderFill();
+                updatePriceDisplays();
+            });
+            
+            maxPriceSlider.addEventListener('input', function() {
+                const value = parseInt(this.value);
+                const minValue = parseInt(minPriceSlider.value);
+                
+                if (value < minValue) {
+                    this.value = minValue;
+                }
+                
+                updateSliderFill();
+                updatePriceDisplays();
+            });
+            
+            // Input event listeners
+            minPriceInput.addEventListener('input', updateSliderValues);
+            maxPriceInput.addEventListener('input', updateSliderValues);
+            
+            // Initialize
+            updateSliderFill();
+            updatePriceDisplays();
+        }
+
+        function updatePriceFilterRange(minPrice, maxPrice) {
+            const minPriceSlider = document.getElementById('minPriceSlider');
+            const maxPriceSlider = document.getElementById('maxPriceSlider');
+            
+            if (minPriceSlider && maxPriceSlider) {
+                minPriceSlider.min = minPrice;
+                minPriceSlider.max = maxPrice;
+                minPriceSlider.value = minPrice;
+                
+                maxPriceSlider.min = minPrice;
+                maxPriceSlider.max = maxPrice;
+                maxPriceSlider.value = maxPrice;
+                
+                // Update displays
+                document.getElementById('minPriceDisplay').textContent = minPrice.toLocaleString();
+                document.getElementById('maxPriceDisplay').textContent = maxPrice.toLocaleString();
+                
+                document.getElementById('minPrice').value = minPrice;
+                document.getElementById('maxPrice').value = maxPrice;
+                
+                // Update slider fill
+                const sliderFill = document.getElementById('sliderFill');
+                if (sliderFill) {
+                    sliderFill.style.left = '0%';
+                    sliderFill.style.width = '100%';
+                }
+                
+                updateTestDisplay();
+            }
+        }
+
+        function clearPriceFilter() {
+            const minPriceSlider = document.getElementById('minPriceSlider');
+            const maxPriceSlider = document.getElementById('maxPriceSlider');
+            
+            if (minPriceSlider && maxPriceSlider) {
+                minPriceSlider.value = minPriceSlider.min;
+                maxPriceSlider.value = maxPriceSlider.max;
+                
+                // Update displays
+                document.getElementById('minPriceDisplay').textContent = parseInt(minPriceSlider.min).toLocaleString();
+                document.getElementById('maxPriceDisplay').textContent = parseInt(maxPriceSlider.max).toLocaleString();
+                
+                document.getElementById('minPrice').value = minPriceSlider.min;
+                document.getElementById('maxPrice').value = maxPriceSlider.max;
+                
+                // Update slider fill
+                const sliderFill = document.getElementById('sliderFill');
+                if (sliderFill) {
+                    sliderFill.style.left = '0%';
+                    sliderFill.style.width = '100%';
+                }
+                
+                updateTestDisplay();
+            }
+        }
+
+        function updateTestDisplay() {
+            document.getElementById('currentMinSlider').textContent = document.getElementById('minPriceSlider').value;
+            document.getElementById('currentMaxSlider').textContent = document.getElementById('maxPriceSlider').value;
+            document.getElementById('currentMinInput').textContent = document.getElementById('minPrice').value;
+            document.getElementById('currentMaxInput').textContent = document.getElementById('maxPrice').value;
+            document.getElementById('currentMinDisplay').textContent = document.getElementById('minPriceDisplay').textContent;
+            document.getElementById('currentMaxDisplay').textContent = document.getElementById('maxPriceDisplay').textContent;
+        }
+
+        // Test functions
+        function testDynamicPricing() {
+            // Simulate loading properties with different price ranges
+            const testCases = [
+                { min: 5000, max: 50000 },
+                { min: 10000, max: 100000 },
+                { min: 2000, max: 20000 }
+            ];
+            
+            const randomCase = testCases[Math.floor(Math.random() * testCases.length)];
+            updatePriceFilterRange(randomCase.min, randomCase.max);
+            
+            alert(`Updated price range to: ₹${randomCase.min.toLocaleString()} - ₹${randomCase.max.toLocaleString()}`);
+        }
+
+        function testSliderSync() {
+            // Test if sliders and inputs are properly synchronized
+            const minSlider = document.getElementById('minPriceSlider');
+            const maxSlider = document.getElementById('maxPriceSlider');
+            const minInput = document.getElementById('minPrice');
+            const maxInput = document.getElementById('maxPrice');
+            
+            // Set random values
+            const newMin = Math.floor(Math.random() * 50000);
+            const newMax = newMin + Math.floor(Math.random() * 50000);
+            
+            minSlider.value = newMin;
+            maxSlider.value = newMax;
+            
+            // Trigger input event
+            minSlider.dispatchEvent(new Event('input'));
+            maxSlider.dispatchEvent(new Event('input'));
+            
+            alert(`Set sliders to: ${newMin} - ${newMax}. Check if inputs and displays are synchronized.`);
+        }
+
+        function testInputValidation() {
+            // Test input validation
+            const minInput = document.getElementById('minPrice');
+            const maxInput = document.getElementById('maxPrice');
+            
+            // Set invalid values
+            minInput.value = 100000;
+            maxInput.value = 50000;
+            
+            // Trigger input event
+            minInput.dispatchEvent(new Event('input'));
+            maxInput.dispatchEvent(new Event('input'));
+            
+            alert('Set invalid values (min > max). Check if validation works correctly.');
+        }
+    </script>
+</body>
+</html>
+
